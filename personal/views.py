@@ -4,6 +4,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import (Empleado,Departamento,Puesto,Turno,Campana,Asignacion)
 
 from .forms import (EmpleadoForm,DepartamentoForm,PuestoForm,TurnoForm,CampanaForm,AsignacionForm)
+
+from .forms import AsignacionForm # O como se llame tu formulario
 # Create your views here.
 
 
@@ -61,7 +63,7 @@ def crear_departamento(request):
 
     if form.is_valid():
         form.save()
-        return redirect('gestion')
+        return redirect('inicio')
 
     return render(request, 'personal/formulario.html', {
         'form': form,
@@ -74,7 +76,7 @@ def crear_puesto(request):
 
     if form.is_valid():
         form.save()
-        return redirect('gestion')
+        return redirect('inicio')
 
     return render(request, 'personal/formulario.html', {
         'form': form,
@@ -87,7 +89,7 @@ def crear_turno(request):
 
     if form.is_valid():
         form.save()
-        return redirect('gestion')
+        return redirect('inicio')
 
     return render(request, 'personal/formulario.html', {
         'form': form,
@@ -100,7 +102,7 @@ def crear_campana(request):
 
     if form.is_valid():
         form.save()
-        return redirect('gestion')
+        return redirect('inicio')
 
     return render(request, 'personal/formulario.html', {
         'form': form,
@@ -109,32 +111,15 @@ def crear_campana(request):
 
 
 def crear_asignacion(request):
-    form = AsignacionForm(request.POST or None)
+    form = AsignacionForm(request.POST)
 
     if form.is_valid():
         form.save()
-        return redirect('gestion')
+        return redirect('inicio')
+    else:
+        form = AsignacionForm()
 
     return render(request, 'personal/formulario.html', {
         'form': form,
         'titulo': 'Registrar asignación'
     })
-
-def gestion(request):
-    empleados = Empleado.objects.all()
-    departamentos = Departamento.objects.all()
-    puestos = Puesto.objects.all()
-    turnos = Turno.objects.all()
-    campanas = Campana.objects.all()
-    asignaciones = Asignacion.objects.all()
-
-    contexto = {
-        'empleados': empleados,
-        'departamentos': departamentos,
-        'puestos': puestos,
-        'turnos': turnos,
-        'campanas': campanas,
-        'asignaciones': asignaciones,
-    }
-
-    return render(request, 'personal/gestion.html', contexto)

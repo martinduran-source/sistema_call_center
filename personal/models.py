@@ -44,6 +44,7 @@ class Empleado(models.Model):
     fecha_contratacion = models.DateField()
     puesto = models.ForeignKey(Puesto, on_delete=models.CASCADE)
     turno = models.ForeignKey(Turno, on_delete=models.CASCADE)
+    campana = models.ForeignKey(Campana, on_delete=models.CASCADE)
     activo = models.BooleanField(default=True)
 
     def __str__(self):
