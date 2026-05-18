@@ -1,0 +1,53 @@
+{% extends 'personal/base.html' %}
+
+{% block contenido %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fw-bold">Empleados</h2>
+    <a href="{% url 'crear_empleado' %}" class="btn btn-primary">Nuevo empleado</a>
+</div>
+
+<div class="card shadow border-0">
+    <div class="card-body">
+        <table class="table table-hover align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Puesto</th>
+                    <th>Turno</th>
+                    <th>Activo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for empleado in empleados %}
+                <tr>
+                    <td>{{ empleado.nombre }} {{ empleado.apellido }}</td>
+                    <td>{{ empleado.correo }}</td>
+                    <td>{{ empleado.puesto }}</td>
+                    <td>{{ empleado.turno }}</td>
+                    <td>
+                        {% if empleado.activo %}
+                            <span class="badge bg-success">Activo</span>
+                        {% else %}
+                            <span class="badge bg-danger">Inactivo</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'editar_empleado' empleado.id %}" class="btn btn-warning btn-sm">Editar</a>
+                        <a href="{% url 'eliminar_empleado' empleado.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted">No hay empleados registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

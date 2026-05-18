@@ -1,0 +1,50 @@
+{% extends 'personal/base.html' %}
+
+{% block contenido %}
+
+<div class="p-5 bg-white rounded shadow-sm">
+    <h1 class="fw-bold text-primary">Sistema de Personal para Call Center</h1>
+    <p class="text-muted">
+        Gestión de empleados, departamentos, puestos, turnos, campañas y asignaciones.
+    </p>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card shadow border-0">
+            <div class="card-body text-center">
+                <h2>{{ empleados }}</h2>
+                <p>Empleados</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow border-0">
+            <div class="card-body text-center">
+                <h2>{{ departamentos }}</h2>
+                <p>Departamentos</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow border-0">
+            <div class="card-body text-center">
+                <h2>{{ campañas }}</h2>
+                <p>Campañas</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow border-0">
+            <div class="card-body text-center">
+                <h2>{{ asignaciones }}</h2>
+                <p>Asignaciones</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

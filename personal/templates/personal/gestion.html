@@ -1,0 +1,81 @@
+{% extends 'personal/base.html' %}
+
+{% block contenido %}
+
+<h1>Gestión del Sistema de Call Center</h1>
+
+<ul>
+    <li>
+        <a href="{% url 'lista_empleados' %}">
+            Ver lista de empleados
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'crear_empleado' %}">
+            Registrar nuevo empleado
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'crear_departamento' %}">
+            Registrar departamento
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'crear_puesto' %}">
+            Registrar puesto
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'crear_turno' %}">
+            Registrar turno
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'crear_campana' %}">
+            Registrar campaña
+        </a>
+    </li>
+
+    <li>
+        <a href="{% url 'crear_asignacion' %}">
+            Registrar asignación
+        </a>
+    </li>
+</ul>
+
+<hr>
+
+<h2>Empleados registrados</h2>
+
+{% for empleado in empleados %}
+    <p>
+        {{ empleado }}
+        |
+        <a href="{% url 'editar_empleado' empleado.id %}">
+            Editar
+        </a>
+        |
+        <a href="{% url 'eliminar_empleado' empleado.id %}">
+            Eliminar
+        </a>
+    </p>
+{% empty %}
+    <p>No hay empleados registrados.</p>
+{% endfor %}
+
+<hr>
+
+<h2>Datos generales</h2>
+
+<p>Departamentos registrados: {{ departamentos|length }}</p>
+<p>Puestos registrados: {{ puestos|length }}</p>
+<p>Turnos registrados: {{ turnos|length }}</p>
+<p>Campañas registradas: {{ campanas|length }}</p>
+<p>Asignaciones registradas: {{ asignaciones|length }}</p>
+
+{% endblock %}

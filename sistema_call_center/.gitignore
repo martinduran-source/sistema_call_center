@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+
+# Virtual env
+.venv/
+venv/
+
+# PyCharm
+.idea/
+
+# Static
+staticfiles/
+
+# Environment
+.env
+
+# Logs
+*.log
