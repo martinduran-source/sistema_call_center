@@ -51,9 +51,11 @@ def editar_empleado(request, empleado_id):
 
 
 def eliminar_empleado(request, empleado_id):
-    empleado = get_object_or_404(Empleado, id=empleado_id)
-    empleado.delete()
-    return redirect('lista_empleados')
+    empleado = get_object_or_404(Empleado, pk=empleado_id)
+    if empleado:
+        empleado.delete()
+        return redirect('lista_empleados')
+
 def crear_departamento(request):
     form = DepartamentoForm(request.POST or None)
 

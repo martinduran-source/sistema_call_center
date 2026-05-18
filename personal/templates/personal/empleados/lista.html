@@ -2,47 +2,126 @@
 
 {% block contenido %}
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="fw-bold">Empleados</h2>
-    <a href="{% url 'crear_empleado' %}" class="btn btn-primary">Nuevo empleado</a>
+<!-- Si ya pusiste este bloque de <style> en tu base.html, puedes borrarlo de aquí.
+     Lo incluyo por si acaso para que la animación funcione correctamente en esta vista. -->
+<style>
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up {
+        opacity: 0;
+        animation: fadeInUp 0.6s ease-out forwards;
+    }
+</style>
+
+<!-- Encabezado de la Sección -->
+<div class="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 animate-fade-in-up">
+    <div>
+        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Directorio de Empleados</h1>
+        <p class="text-slate-500 text-sm mt-1">Gestiona la información, puestos y estados de tu personal.</p>
+    </div>
+
+    <a href="{% url 'crear_empleado' %}" class="inline-flex items-center justify-center bg-blue-600 text-white hover:bg-blue-700 px-5 py-2.5 rounded-lg text-sm font-semibold shadow-md shadow-blue-500/30 transition-all duration-200 hover:-translate-y-0.5">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        Nuevo Empleado
+    </a>
 </div>
 
-<div class="card shadow border-0">
-    <div class="card-body">
-        <table class="table table-hover align-middle">
-            <thead class="table-primary">
+<!-- Contenedor de la Tabla -->
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden animate-fade-in-up [animation-delay:150ms]">
+    <!-- overflow-x-auto permite scroll horizontal en móviles -->
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+
+            <!-- Cabecera de la tabla -->
+            <thead class="bg-slate-50 border-b border-slate-200">
                 <tr>
-                    <th>Nombre</th>
-                    <th>Correo</th>
-                    <th>Puesto</th>
-                    <th>Turno</th>
-                    <th>Activo</th>
-                    <th>Acciones</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Nombre</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Correo</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Puesto</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Turno</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Estado</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Acciones</th>
                 </tr>
             </thead>
 
-            <tbody>
+            <!-- Cuerpo de la tabla -->
+            <tbody class="divide-y divide-slate-100">
                 {% for empleado in empleados %}
-                <tr>
-                    <td>{{ empleado.nombre }} {{ empleado.apellido }}</td>
-                    <td>{{ empleado.correo }}</td>
-                    <td>{{ empleado.puesto }}</td>
-                    <td>{{ empleado.turno }}</td>
-                    <td>
+                <tr class="hover:bg-slate-50/80 transition-colors duration-200 group">
+
+                    <!-- Nombre y Apellido con fuente resaltada -->
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-semibold text-slate-900">
+                            {{ empleado.nombre }} {{ empleado.apellido }}
+                        </div>
+                    </td>
+
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                        {{ empleado.correo }}
+                    </td>
+
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                        {{ empleado.puesto }}
+                    </td>
+
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                        {{ empleado.turno }}
+                    </td>
+
+                    <!-- Estado con Píldoras (Badges) -->
+                    <td class="px-6 py-4 whitespace-nowrap">
                         {% if empleado.activo %}
-                            <span class="badge bg-success">Activo</span>
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span>
+                                Activo
+                            </span>
                         {% else %}
-                            <span class="badge bg-danger">Inactivo</span>
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-red-50 text-red-700 border border-red-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-500 mr-1.5"></span>
+                                Inactivo
+                            </span>
                         {% endif %}
                     </td>
-                    <td>
-                        <a href="{% url 'editar_empleado' empleado.id %}" class="btn btn-warning btn-sm">Editar</a>
-                        <a href="{% url 'eliminar_empleado' empleado.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+
+                    <!-- Botones de Acción (Íconos) -->
+                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                        <div class="flex items-center justify-end gap-2">
+                            <!-- Botón Editar -->
+                            <a href="{% url 'editar_empleado' empleado.id %}" class="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Editar">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                            </a>
+                            <!-- Botón Eliminar -->
+                            <a href="{% url 'eliminar_empleado' empleado.id %}" class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors" title="Eliminar">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </a>
+                        </div>
                     </td>
+
                 </tr>
                 {% empty %}
+                <!-- Estado Vacío (Empty State) Elegante -->
                 <tr>
-                    <td colspan="6" class="text-center text-muted">No hay empleados registrados.</td>
+                    <td colspan="6" class="px-6 py-12 text-center">
+                        <svg class="mx-auto h-12 w-12 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        <h3 class="mt-2 text-sm font-semibold text-slate-900">No hay empleados</h3>
+                        <p class="mt-1 text-sm text-slate-500">Comienza agregando un nuevo empleado al sistema.</p>
+                        <div class="mt-4">
+                            <a href="{% url 'crear_empleado' %}" class="inline-flex items-center justify-center bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-colors">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                                Agregar Empleado
+                            </a>
+                        </div>
+                    </td>
                 </tr>
                 {% endfor %}
             </tbody>

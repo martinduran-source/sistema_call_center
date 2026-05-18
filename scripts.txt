@@ -1,0 +1,59 @@
+-- 1. Insertar Departamentos
+INSERT INTO personal_departamento (id, nombre, descripcion) VALUES
+(1, 'Operaciones', 'Atención directa a clientes, soporte y telemarketing.'),
+(2, 'Calidad y Monitoreo', 'Evaluación de llamadas, retroalimentación y métricas.'),
+(3, 'Recursos Humanos', 'Reclutamiento, gestión de talento y nóminas.');
+
+-- 2. Insertar Puestos (Dependen de Departamentos)
+INSERT INTO personal_puesto (id, nombre, salario_base, departamento_id) VALUES
+(1, 'Agente de Soporte', 12500.00, 1),
+(2, 'Agente de Ventas', 11000.00, 1),
+(3, 'Supervisor de Turno', 18000.00, 1),
+(4, 'Analista de Calidad', 14500.00, 2),
+(5, 'Reclutador', 15000.00, 3);
+
+-- 3. Insertar Turnos
+INSERT INTO personal_turno (id, nombre, hora_entrada, hora_salida) VALUES
+(1, 'Matutino', '07:00:00', '15:00:00'),
+(2, 'Vespertino', '15:00:00', '23:00:00'),
+(3, 'Nocturno', '23:00:00', '07:00:00');
+
+-- 4. Insertar Campañas
+INSERT INTO personal_campana (id, nombre, cliente, fecha_inicio, fecha_fin) VALUES
+(1, 'Soporte Internet Noroeste', 'Conexión Total', '2025-01-15', NULL),
+(2, 'Ventas Tarjetas Oro', 'Banco Nacional', '2025-03-01', '2026-12-31');
+
+-- 5. Insertar 10 Empleados (Dependen de Puestos y Turnos)
+INSERT INTO personal_empleado (id, nombre, apellido, correo, telefono, fecha_contratacion, puesto_id, turno_id, activo) VALUES
+(1, 'Alejandro', 'Gómez', 'alejandro.g@ejemplo.com', '6621234567', '2025-06-10', 1, 1, true),
+(2, 'Mariana', 'López', 'mariana.l@ejemplo.com', '6622345678', '2025-06-12', 2, 2, true),
+(3, 'Carlos', 'Ruiz', 'carlos.r@ejemplo.com', '6623456789', '2025-07-01', 1, 3, true),
+(4, 'Sofía', 'Martínez', 'sofia.m@ejemplo.com', '6624567890', '2025-07-15', 3, 1, true),
+(5, 'Jorge', 'Hernández', 'jorge.h@ejemplo.com', '6625678901', '2025-08-05', 2, 1, true),
+(6, 'Lucía', 'Fernández', 'lucia.f@ejemplo.com', '6626789012', '2025-08-20', 4, 2, true),
+(7, 'Raúl', 'Ramírez', 'raul.r@ejemplo.com', '6627890123', '2025-09-10', 1, 2, false),
+(8, 'Elena', 'Torres', 'elena.t@ejemplo.com', '6628901234', '2025-10-01', 5, 1, true),
+(9, 'Diego', 'Vargas', 'diego.v@ejemplo.com', '6629012345', '2025-11-15', 2, 3, true),
+(10, 'Valeria', 'Castro', 'valeria.c@ejemplo.com', '6620123456', '2026-01-05', 1, 1, true);
+
+-- 6. Insertar Asignaciones (Dependen de Empleados y Campañas)
+INSERT INTO personal_asignacion (id, empleado_id, campana_id, fecha_asignacion, rol) VALUES
+(1, 1, 1, '2025-06-11', 'Soporte Nivel 1'),
+(2, 2, 2, '2025-06-13', 'Ejecutivo de Ventas Outbound'),
+(3, 3, 1, '2025-07-02', 'Soporte Nivel 2'),
+(4, 4, 1, '2025-07-16', 'Team Leader Soporte'),
+(5, 5, 2, '2025-08-06', 'Ejecutivo de Ventas Inbound'),
+(6, 6, 1, '2025-08-21', 'Auditor de Llamadas'),
+(7, 7, 2, '2025-09-11', 'Ejecutivo de Ventas Outbound'),
+(8, 8, 1, '2025-10-02', 'Gestión de Talento Operativo'),
+(9, 9, 2, '2025-11-16', 'Cierre de Ventas y Retención'),
+(10, 10, 1, '2026-01-06', 'Soporte Nivel 1');
+
+-- Opcional pero Recomendado: 
+-- Actualizar las secuencias de PostgreSQL para que cuando crees un nuevo registro desde Django, no marque error de "llave duplicada".
+SELECT setval('personal_departamento_id_seq', (SELECT MAX(id) FROM personal_departamento));
+SELECT setval('personal_puesto_id_seq', (SELECT MAX(id) FROM personal_puesto));
+SELECT setval('personal_turno_id_seq', (SELECT MAX(id) FROM personal_turno));
+SELECT setval('personal_campana_id_seq', (SELECT MAX(id) FROM personal_campana));
+SELECT setval('personal_empleado_id_seq', (SELECT MAX(id) FROM personal_empleado));
+SELECT setval('personal_asignacion_id_seq', (SELECT MAX(id) FROM personal_asignacion));

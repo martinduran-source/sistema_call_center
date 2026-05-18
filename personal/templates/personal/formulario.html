@@ -2,20 +2,98 @@
 
 {% block contenido %}
 
-<div class="card shadow border-0">
-    <div class="card-header bg-primary text-white">
-        <h4>{{ titulo }}</h4>
-    </div>
+<!-- Estilos automáticos para embellecer el formulario por defecto de Django -->
+<style>
+    /* Separación entre campos */
+    form p {
+        margin-bottom: 1.5rem;
+    }
+    /* Estilo de las etiquetas (labels) */
+    form label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #475569; /* text-slate-600 */
+        margin-bottom: 0.5rem;
+    }
+    /* Estilo de los inputs, selects y textareas */
+    form input[type="text"], form input[type="email"], form input[type="number"], form input[type="password"], form input[type="date"], form select, form textarea {
+        width: 100%;
+        padding: 0.625rem 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid #cbd5e1; /* border-slate-300 */
+        background-color: #f8fafc; /* bg-slate-50 */
+        color: #1e293b; /* text-slate-800 */
+        transition: all 0.2s ease-in-out;
+        outline: none;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    }
+    /* Efecto al hacer clic en un input */
+    form input:focus, form select:focus, form textarea:focus {
+        border-color: #2563eb; /* border-blue-600 */
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); /* ring-blue */
+        background-color: #ffffff;
+    }
+    /* Texto de ayuda debajo de los inputs */
+    .helptext {
+        font-size: 0.75rem;
+        color: #64748b;
+        margin-top: 0.375rem;
+        display: block;
+    }
+    /* Mensajes de error */
+    ul.errorlist {
+        color: #ef4444;
+        font-size: 0.875rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        padding-left: 0;
+        list-style-type: none;
+    }
+</style>
 
-    <div class="card-body">
-        <form method="POST">
-            {% csrf_token %}
+<!-- Contenedor centrado para que el formulario no ocupe toda la pantalla en monitores grandes -->
+<div class="max-w-2xl mx-auto animate-fade-in">
 
-            {{ form.as_p }}
+    <!-- Tarjeta del Formulario -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-300">
 
-            <button type="submit" class="btn btn-success">Guardar</button>
-            <a href="{% url 'lista_empleados' %}" class="btn btn-secondary">Cancelar</a>
-        </form>
+        <!-- Encabezado de la Tarjeta -->
+        <div class="px-8 py-5 border-b border-slate-100 bg-slate-50 flex items-center gap-3">
+            <!-- Ícono de edición/creación -->
+            <div class="p-2 bg-blue-100 rounded-lg text-blue-600">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                </svg>
+            </div>
+            <h2 class="text-xl font-bold text-slate-800 tracking-tight">
+                {{ titulo }}
+            </h2>
+        </div>
+
+        <!-- Cuerpo del Formulario -->
+        <div class="p-8">
+            <form method="POST" novalidate>
+                {% csrf_token %}
+
+                <!-- Renderiza los campos de Django -->
+                {{ form.as_p }}
+
+                <!-- Botones de Acción -->
+                <div class="mt-8 pt-6 border-t border-slate-100 flex items-center justify-end gap-3">
+                    <a href="{% url 'inicio' %}" class="px-5 py-2.5 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-slate-900 rounded-lg text-sm font-medium transition-colors shadow-sm">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="px-5 py-2.5 bg-blue-600 text-white hover:bg-blue-700 rounded-lg text-sm font-semibold shadow-md shadow-blue-500/30 transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Guardar Registro
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 

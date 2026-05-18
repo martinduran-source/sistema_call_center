@@ -7,8 +7,8 @@ urlpatterns = [
 
     path('empleados/', views.lista_empleados, name='lista_empleados'),
     path('empleados/crear/', views.crear_empleado, name='crear_empleado'),
-    path('empleados/editar/<int:id>/', views.editar_empleado, name='editar_empleado'),
-    path('empleados/eliminar/<int:id>/', views.eliminar_empleado, name='eliminar_empleado'),
+    path('empleados/editar/<int:empleado_id>/', views.editar_empleado, name='editar_empleado'),
+    path('empleados/eliminar/<int:empleado_id>/', views.eliminar_empleado, name='eliminar_empleado'),
     path('departamentos/crear/',views.crear_departamento, name='crear_departamento'),
     path('puestos/crear/', views.crear_puesto,name='crear_puesto'),
     path('turnos/crear/', views.crear_turno,name='crear_turno'),
